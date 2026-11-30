@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミテミテ ｜ 見て見て！が、だれかに届く。</title>
+<style>
+  :root{
+    --pink:#ff4d6d; --pink-dark:#e0335a; --pink-soft:#ffe3ea; --pink-bg:#fff7f9;
+    --yellow:#ffd166; --mint:#c7f2e3;
+    --ink:#2b2530; --ink-2:#5b535f; --ink-3:#8d8591; --line:#f0dfe5;
+    --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--pink-bg); color:var(--ink);
+    font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;
+    line-height:1.8; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
+  a{color:inherit;text-decoration:none;}
+
+  /* ===== header ===== */
+  .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:.08em;color:var(--pink-dark);}
+  .logo svg{width:30px;height:30px;}
+  .menu{display:flex;gap:22px;font-size:13.5px;color:var(--ink-2);}
+  .menu a:hover{color:var(--pink-dark);}
+  @media(max-width:640px){.menu{display:none;}}
+
+  /* ===== hero ===== */
+  .hero{padding:56px 0 40px;overflow:hidden;position:relative;}
+  .hero::before{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff0f4,#ffd9e2 60%,transparent 70%);z-index:0;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:1;}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;}}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:700;color:var(--pink-dark);background:var(--pink-soft);border-radius:20px;padding:3px 14px;letter-spacing:.1em;}
+  h1{font-size:44px;line-height:1.3;font-weight:900;margin:16px 0 18px;letter-spacing:.02em;}
+  h1 .em{color:var(--pink);}
+  @media(max-width:640px){h1{font-size:32px;}}
+  .lead{font-size:15.5px;color:var(--ink-2);max-width:460px;}
+  .badges{display:flex;gap:10px;margin:24px 0 8px;flex-wrap:wrap;}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 16px;font-size:12px;line-height:1.3;cursor:default;}
+  .badge b{display:block;font-size:14px;}
+  .badge small{font-size:10px;opacity:.75;}
+  .note{font-size:12px;color:var(--ink-3);}
+  .stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap;}
+  .stat b{display:block;font-size:22px;color:var(--pink-dark);line-height:1.2;}
+  .stat span{font-size:11.5px;color:var(--ink-3);}
+
+  /* ===== phone mock ===== */
+  .phone{width:300px;margin:0 auto;background:#111;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(120,40,70,.25);}
+  .screen{background:#fff;border-radius:28px;overflow:hidden;font-size:12px;}
+  .sbar{display:flex;justify-content:space-between;padding:8px 18px 2px;font-size:10.5px;font-weight:700;color:#333;}
+  .abar{display:flex;justify-content:space-between;align-items:center;padding:6px 14px 8px;border-bottom:1px solid #f3e6ea;}
+  .abar .l{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--pink-dark);letter-spacing:.06em;font-size:13px;}
+  .abar .l svg{width:18px;height:18px;}
+  .bell{position:relative;font-size:14px;}
+  .bell i{position:absolute;top:-4px;right:-7px;background:var(--pink);color:#fff;font-style:normal;font-size:8.5px;font-weight:700;border-radius:8px;padding:0 4px;line-height:13px;}
+  .toast{margin:8px 10px 0;background:var(--ink);color:#fff;border-radius:10px;padding:6px 10px;font-size:10.5px;display:flex;gap:6px;align-items:center;}
+  .toast .dot{width:6px;height:6px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.3);}
+  .feed{padding:6px 0 10px;}
+  .p{padding:8px 12px 10px;border-bottom:1px solid #f6edf0;}
+  .ph{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+  .av{width:26px;height:26px;border-radius:50%;flex:none;}
+  .av.a1{background:linear-gradient(135deg,#ffd166,#ff8fa3);}
+  .av.a2{background:linear-gradient(135deg,#8be8c0,#3dbb8a);}
+  .av.a3{background:linear-gradient(135deg,#b9a7ff,#ff9ad5);}
+  .ph .n{font-weight:700;font-size:11.5px;line-height:1.3;}
+  .ph .m{font-size:9.5px;color:#9a929e;}
+  .ph .pin{color:var(--pink-dark);}
+  .img{height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:46px;margin-bottom:6px;position:relative;overflow:hidden;}
+  .img.omu{background:linear-gradient(160deg,#fff1b8,#ffcc66 60%,#f5a623);}
+  .img.suika{background:repeating-linear-gradient(90deg,#2f8f4e 0 18px,#154d2a 18px 28px);}
+  .img.cos{background:linear-gradient(160deg,#e9dcff,#c9b6ff 60%,#9c7cff);}
+  .img .tag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:9px;border-radius:6px;padding:1px 7px;}
+  .cap{font-size:11.5px;line-height:1.55;}
+  .re{display:flex;gap:14px;font-size:10.5px;color:#7a727e;margin-top:5px;}
+  .re b{color:var(--pink-dark);}
+  .card{background:linear-gradient(135deg,#fff3f6,#ffe3ea);border:1px solid #ffc9d6;border-radius:10px;padding:8px 10px;font-size:11px;line-height:1.65;margin-top:4px;}
+  .card .t{font-size:9.5px;color:var(--pink-dark);font-weight:700;letter-spacing:.08em;margin-bottom:2px;}
+  .tabs{display:flex;justify-content:space-around;padding:7px 0 10px;border-top:1px solid #f3e6ea;font-size:15px;}
+
+  /* ===== sections ===== */
+  section{padding:64px 0;}
+  section.alt{background:#fff;}
+  .sec-h{text-align:center;margin-bottom:36px;}
+  .sec-h .k{font-size:12px;font-weight:700;color:var(--pink);letter-spacing:.2em;}
+  .sec-h h2{font-size:28px;font-weight:900;margin-top:6px;letter-spacing:.02em;}
+  .sec-h p{color:var(--ink-2);font-size:14px;margin-top:8px;}
+  @media(max-width:640px){.sec-h h2{font-size:23px;}section{padding:48px 0;}}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:820px){.grid3{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.grid3{grid-template-columns:1fr;}}
+  .f{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:0 8px 24px rgba(200,120,150,.08);}
+  section.alt .f{background:var(--pink-bg);}
+  .f .ic{width:46px;height:46px;border-radius:14px;background:var(--pink-soft);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;}
+  .f h3{font-size:16.5px;font-weight:800;margin-bottom:6px;}
+  .f p{font-size:13.5px;color:var(--ink-2);line-height:1.75;}
+  .f .new{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:var(--pink);border-radius:8px;padding:0 7px;margin-left:6px;vertical-align:middle;letter-spacing:.1em;}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s;}
+  @media(max-width:640px){.steps{grid-template-columns:1fr;}}
+  .step{text-align:center;padding:26px 18px;background:#fff;border-radius:18px;border:1px solid var(--line);}
+  .step .num{width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;}
+  .step .big{font-size:40px;line-height:1.2;margin-bottom:6px;}
+  .step h3{font-size:16px;font-weight:800;margin-bottom:4px;}
+  .step p{font-size:13px;color:var(--ink-2);}
+
+  .card-demo{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;}
+  @media(max-width:760px){.card-demo{grid-template-columns:1fr;}}
+  .card-demo h3{font-size:22px;font-weight:900;margin-bottom:10px;}
+  .card-demo p{font-size:14px;color:var(--ink-2);}
+  .card-demo ul{margin:14px 0 0 18px;font-size:13.5px;color:var(--ink-2);}
+  .bigcard{background:linear-gradient(135deg,#fff3f6,#ffe0e8);border:2px solid #ffb8c9;border-radius:22px;padding:26px 28px;box-shadow:0 18px 40px rgba(220,90,130,.18);position:relative;}
+  .bigcard .t{font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--pink-dark);}
+  .bigcard .body{font-size:17px;font-weight:700;line-height:1.9;margin-top:8px;}
+  .bigcard .upd{position:absolute;right:16px;top:14px;font-size:10.5px;background:var(--ink);color:#fff;border-radius:8px;padding:2px 9px;}
+  .bigcard .sub{margin-top:10px;font-size:12px;color:var(--ink-3);}
+
+  .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:820px){.voices{grid-template-columns:1fr;}}
+  .v{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line);position:relative;}
+  .v::before{content:"“";position:absolute;left:16px;top:2px;font-size:44px;color:#ffc9d6;font-family:Georgia,serif;line-height:1;}
+  .v p{font-size:13.5px;color:var(--ink);padding-top:14px;line-height:1.8;}
+  .v .who{margin-top:12px;font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:8px;}
+  .v .who i{width:22px;height:22px;border-radius:50%;display:inline-block;}
+
+  .news{max-width:720px;margin:0 auto;}
+  .news li{list-style:none;display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);font-size:14px;}
+  .news li time{color:var(--pink-dark);font-weight:700;font-size:12.5px;padding-top:2px;}
+  .news li .tag{display:inline-block;font-size:10px;background:var(--pink-soft);color:var(--pink-dark);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700;vertical-align:middle;}
+  @media(max-width:520px){.news li{grid-template-columns:1fr;gap:2px;}}
+
+  .faq{max-width:760px;margin:0 auto;}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 20px;}
+  summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:14.5px;display:flex;gap:10px;align-items:flex-start;}
+  summary::-webkit-details-marker{display:none;}
+  summary .q{color:var(--pink);font-weight:900;flex:none;}
+  summary::after{content:"＋";margin-left:auto;color:var(--ink-3);font-weight:400;}
+  details[open] summary::after{content:"－";}
+  details .a{padding:0 0 18px 26px;font-size:13.5px;color:var(--ink-2);line-height:1.85;}
+  details .a small{display:block;margin-top:6px;font-size:11.5px;color:var(--ink-3);}
+
+  .cta{background:linear-gradient(135deg,var(--pink),#ff8fa3);color:#fff;text-align:center;padding:60px 20px;}
+  .cta h2{font-size:30px;font-weight:900;margin-bottom:8px;}
+  .cta p{font-size:14px;opacity:.95;}
+  .cta .badges{justify-content:center;}
+  .cta .badge{background:#fff;color:var(--ink);}
+
+  footer{background:#fff;padding:36px 0 46px;font-size:12.5px;color:var(--ink-3);}
+  footer .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;}
+  footer .links span{cursor:default;}
+  footer .copy{margin-top:18px;}
+  footer .fic{border-top:1px solid #eee;margin-top:28px;padding-top:14px;font-size:11.5px;color:#b5aeb8;line-height:1.7;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ff4d6d"/><ellipse cx="20" cy="19" rx="10" ry="6.2" fill="#fff"/><circle cx="20" cy="19" r="3.8" fill="#2b2530"/><circle cx="21.4" cy="17.6" r="1.2" fill="#fff"/></svg>
+      ミテミテ
+    </div>
+    <nav class="menu">
+      <a href="#features">特徴</a>
+      <a href="#howto">使い方</a>
+      <a href="#card">プロフィールカード</a>
+      <a href="#voices">みんなの声</a>
+      <a href="#news">お知らせ</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">写真でつながる、毎日のSNS</span>
+      <h1>見て見て！が、<br><span class="em">だれかに</span>届く。</h1>
+      <p class="lead">ランチも、推しも、今日の空も。撮って、ひとこと添えて、「ミテミテ」。フォローしている人の“いま”が、画面を見ている間に届きます。</p>
+      <div class="badges">
+        <span class="badge">🍐 <span><small>Download on the</small><b>Pear Store</b></span></span>
+        <span class="badge">▶ <span><small>GET IT ON</small><b>Golden Play</b></span></span>
+      </div>
+      <p class="note">ダウンロード無料　／　登録は30秒　／　広告なし</p>
+      <div class="stats">
+        <div class="stat"><b>1,200万</b><span>累計ダウンロード</span></div>
+        <div class="stat"><b>380万</b><span>1日の投稿数</span></div>
+        <div class="stat"><b>41</b><span>1投稿あたりの「見たよ」</span></div>
+      </div>
+    </div>
+
+    <div class="phone" aria-label="アプリ画面のイメージ">
+      <div class="screen">
+        <div class="sbar"><span>12:47</span><span>▲▲▲ 🔋</span></div>
+        <div class="abar">
+          <div class="l"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ff4d6d"/><ellipse cx="20" cy="19" rx="10" ry="6.2" fill="#fff"/><circle cx="20" cy="19" r="3.8" fill="#2b2530"/></svg>ミテミテ</div>
+          <div class="bell">🔔<i>1</i></div>
+        </div>
+        <div class="toast"><span class="dot"></span>フォロー中のアカウントが更新されました</div>
+        <div class="feed">
+
+          <div class="p">
+            <div class="ph"><div class="av a1"></div><div><div class="n">ゆうのごはん記録</div><div class="m">12分前 ・ <span class="pin">📍駅前の洋食屋</span></div></div></div>
+            <div class="img omu">🍳<span class="tag">いまここ</span></div>
+            <div class="cap">今日もここ。ふわとろオムライス、ケチャップ多めが正解。</div>
+            <div class="re"><span>👀 <b>128</b> 見たよ</span><span>💬 9</span></div>
+          </div>
+
+          <div class="p">
+            <div class="ph"><div class="av a1"></div><div><div class="n">ゆうのごはん記録</div><div class="m">10分前 ・ プロフィールカードを更新</div></div></div>
+            <div class="card">
+              <div class="t">PROFILE CARD</div>
+              【ゆう。24歳。好きなもの、カフェラテ・猫・オムライス。嫌いなもの、雨の日・パクチー】
+            </div>
+            <div class="re"><span>👀 <b>73</b> 見たよ</span><span>💬 4</span></div>
+          </div>
+
+          <div class="p">
+            <div class="ph"><div class="av a2"></div><div><div class="n">みどりの畑日記</div><div class="m">1時間前</div></div></div>
+            <div class="img suika">🍉</div>
+            <div class="cap">今年のスイカ、去年よりでかい。暑中見舞いに配ってきます。</div>
+            <div class="re"><span>👀 <b>64</b> 見たよ</span><span>💬 12</span></div>
+          </div>
+
+          <div class="p">
+            <div class="ph"><div class="av a3"></div><div><div class="n">みみ＠衣装製作中</div><div class="m">3時間前</div></div></div>
+            <div class="img cos">🧚</div>
+            <div class="cap">新衣装できた！週末の撮影会、いっしょに出てくれる人募集。</div>
+            <div class="re"><span>👀 <b>402</b> 見たよ</span><span>💬 31</span></div>
+          </div>
+
+        </div>
+        <div class="tabs"><span>🏠</span><span>📍</span><span>📷</span><span>🔔</span><span>👤</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="k">FEATURES</div>
+      <h2>ミテミテでできること</h2>
+      <p>むずかしいことは、なにもありません。撮って、見せて、見てもらう。</p>
+    </div>
+    <div class="grid3">
+      <div class="f"><div class="ic">📸</div><h3>撮って、ひとこと。</h3><p>写真1枚と、40文字まで。長い文章はいりません。今日のごはん、今日の空、今日のあの人。</p></div>
+      <div class="f"><div class="ic">👀</div><h3>「見たよ」で伝わる</h3><p>「いいね」ではなく「見たよ」。あなたが見たことが、そのまま相手に届きます。見られた数は、投稿の下にいつでも。</p></div>
+      <div class="f"><div class="ic">📍</div><h3>いまここ</h3><p>位置情報つきで投稿。「近くの投稿」を開けば、同じお店、同じ駅、同じ会社のまわりの“いま”が地図に並びます。</p></div>
+      <div class="f"><div class="ic">🗂</div><h3>プロフィールカード</h3><p>好きなもの・嫌いなものを一枚のカードに。差し入れ選びやお店選びで、もう失敗しません。カードは何度でも更新できます。</p></div>
+      <div class="f"><div class="ic">⚡</div><h3>見ている間に、更新</h3><p>リロードはいりません。フォロー中のアカウントが更新されると、開いている画面がその場で切り替わります。</p></div>
+      <div class="f"><div class="ic">📣</div><h3>応援アカウント<span class="new">NEW</span></h3><p>お店、推し、ペット、気になるあの人。だれかの毎日を記録する「応援アカウント」が作れます。相手がミテミテに登録していなくてもOK。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="howto">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="k">HOW TO</div>
+      <h2>使い方は、3ステップ</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div class="big">📷</div><h3>撮る</h3><p>目の前のものを、そのまま。加工は不要です。</p></div>
+      <div class="step"><div class="num">2</div><div class="big">✏️</div><h3>ひとこと添える</h3><p>「おいしい」でも「見て」でも。40文字まで。</p></div>
+      <div class="step"><div class="num">3</div><div class="big">👀</div><h3>ミテミテ！</h3><p>フォロワーの画面に、その場で届きます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="card" class="alt">
+  <div class="wrap card-demo">
+    <div>
+      <div class="k" style="font-size:12px;font-weight:700;color:var(--pink);letter-spacing:.2em;">PROFILE CARD</div>
+      <h3>その人のことが、一枚でわかる。</h3>
+      <p>名前、年齢、好きなもの、嫌いなもの。プロフィールカードは、フォロワーがあなたのことを知るための、いちばん短い自己紹介です。更新すると、フォロワー全員に通知が届きます。</p>
+      <ul>
+        <li>項目は自由に追加できます（「好きな野菜」「苦手な音」なども）</li>
+        <li>会話のなかで出てきた好き嫌いを、その場でメモしておけます</li>
+        <li>応援アカウントでも、応援している相手のカードを作れます</li>
+      </ul>
+    </div>
+    <div class="bigcard">
+      <span class="upd">たった今 更新</span>
+      <div class="t">PROFILE CARD</div>
+      <div class="body">【ゆう。24歳。好きなもの、カフェラテ・猫・オムライス。嫌いなもの、雨の日・パクチー】</div>
+      <div class="sub">👀 73 見たよ　・　フォロワー 218人に通知済み</div>
+    </div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="k">VOICES</div>
+      <h2>みんなの「見て見て」</h2>
+    </div>
+    <div class="voices">
+      <div class="v"><p>カフェ巡りの記録に使っています。「いまここ」をつけておくと、近所の人に見つけてもらえるのが楽しい。知らない人から「見たよ」が来ると、ちょっとうれしい。</p><div class="who"><i style="background:linear-gradient(135deg,#ffd166,#ff8fa3)"></i>会社員・20代</div></div>
+      <div class="v"><p>コスプレ仲間との撮影会の募集に。衣装の写真をあげると、すぐに「見たよ」がついて、いっしょに出てくれる人が見つかります。</p><div class="who"><i style="background:linear-gradient(135deg,#b9a7ff,#ff9ad5)"></i>学生・10代</div></div>
+      <div class="v"><p>職場の人のプロフィールカードを見てから、差し入れを選ぶようになりました。苦手なものを渡さずにすむし、「知ってるよ」と言えると話が弾みます。</p><div class="who"><i style="background:linear-gradient(135deg,#8be8c0,#3dbb8a)"></i>会社員・40代</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="alt">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="k">NEWS</div>
+      <h2>お知らせ</h2>
+    </div>
+    <ul class="news">
+      <li><time>2026.08.01</time><div><span class="tag">アップデート</span>v4.3　プロフィールカードに「好きな野菜」「嫌いな野菜」など、こまかい項目を追加しました。みんなの苦手が、もっとわかる。</div></li>
+      <li><time>2026.07.15</time><div><span class="tag">キャンペーン</span>夏限定「暑中見舞い」スタンプを配布中です。スイカ・かき氷・風鈴の3種。</div></li>
+      <li><time>2026.06.20</time><div><span class="tag">アップデート</span>v4.2　「いまここ」の位置精度を向上しました（半径500m → 50m）。お店の名前まで、きちんと出ます。</div></li>
+      <li><time>2026.05.10</time><div><span class="tag">機能追加</span>応援アカウントの作成数の上限をなくしました。いくつでも、応援できます。</div></li>
+      <li><time>2026.04.01</time><div><span class="tag">お知らせ</span>累計ダウンロード1,200万を突破しました。いつも見てくれて、ありがとう。</div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="k">FAQ</div>
+      <h2>よくある質問</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary><span class="q">Q</span>無料ですか？</summary>
+        <div class="a">はい、すべての機能を無料でお使いいただけます。広告もありません。</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>「いまここ」は、どこまで公開されますか？</summary>
+        <div class="a">投稿した場所が、地図上に表示されます。フォロワー以外の人にも公開されます。<small>※設定から「いまここ」をオフにできます（自分の投稿にのみ適用されます）。</small></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>自分が写っている投稿を見つけました。</summary>
+        <div class="a">応援アカウントからの投稿かもしれません。応援されるのは、うれしいこと。まずは投稿の「見たよ」ボタンで、投稿者に気持ちを伝えてみましょう。<small>※投稿者のプライバシー保護のため、投稿者の情報開示はおこなっていません。</small></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>プロフィールカードは、自分以外の人も編集できますか？</summary>
+        <div class="a">自分のアカウントのカードは、自分だけが編集できます。応援アカウントのカードは、応援している人が編集します。カードが更新されると、そのアカウントのフォロワー全員に通知が届きます。</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>退会したいです。</summary>
+        <div class="a">「設定 ＞ アカウント ＞ 退会」から手続きできます。<small>※応援アカウントに投稿された内容は、応援している人の投稿として残ります。</small></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <h2>今日の「見て見て」を、はじめよう。</h2>
+  <p>ダウンロード無料。登録は30秒。あなたの毎日を、だれかが見ています。</p>
+  <div class="badges">
+    <span class="badge">🍐 <span><small>Download on the</small><b>Pear Store</b></span></span>
+    <span class="badge">▶ <span><small>GET IT ON</small><b>Golden Play</b></span></span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="logo" style="font-size:16px;">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ff4d6d"/><ellipse cx="20" cy="19" rx="10" ry="6.2" fill="#fff"/><circle cx="20" cy="19" r="3.8" fill="#2b2530"/></svg>
+        ミテミテ
+      </div>
+      <div class="links">
+        <span>利用規約</span><span>プライバシーポリシー</span><span>ガイドライン</span><span>運営会社</span>
+      </div>
+    </div>
+    <div class="copy">運営：ミテミテ運営事務局　© MITEMITE</div>
+    <div class="fic">＊このサイトは小説作品のためにつくられたフィクションです。実在の人物・団体・企業・製品とは一切関係ありません。</div>
+  </div>
+</footer>
+
+</body>
+</html>
